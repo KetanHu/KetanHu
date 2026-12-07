@@ -10,7 +10,7 @@
  * If both fail, the existing snapshot is left untouched and the script
  * exits 0 so a deploy never breaks because of a network hiccup.
  *
- * Env: GH_USERNAME (default Sushmitadasari), GH_TOKEN (optional),
+ * Env: GH_USERNAME (default KetanHu), GH_TOKEN (optional),
  *      OUTPUT_PATH (default site/data/contributions.json)
  */
 

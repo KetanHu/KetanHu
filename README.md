@@ -33,9 +33,7 @@
 <img src="assets/title-commits-amber.svg" width="100%" alt="05 Commit log — A year of building.">
 <img src="assets/contribution-snake-amber.svg" width="100%" alt="Animated snake eating my real public GitHub contributions over the past year, with totals, active days, longest streak and busiest day. Re-rendered daily.">
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=KetanHu&show_icons=true&hide_rank=true&hide_border=true&border_radius=16&bg_color=17120E&title_color=C8792C&text_color=FFF2D6&icon_color=8C7255&custom_title=GitHub%20at%20a%20glance" width="400" alt="GitHub stats for KetanHu: stars, commits, pull requests and issues">
-</p>
+<img src="assets/github-stats-card-amber.svg" width="100%" alt="GitHub stats for KetanHu: commits in the last year, public repositories and stars. Refreshed daily.">
 
 <img src="assets/title-certifications-amber.svg" width="100%" alt="06 Certifications — Verified credentials.">
 <img src="assets/certifications-amber.svg" width="100%" alt="Certifications: Databricks Certified Data Engineer Associate; AWS Certified Cloud Practitioner; Foundations of Building in Board; Building a Planning Solution in Board; Expanding Board in Your Organization; MCPL Internship Completion Certificate.">

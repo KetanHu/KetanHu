@@ -35,9 +35,14 @@ jobs:
           INPUT_PATH: site/data/contributions.json
         run: node scripts/build-heatmap-svg.mjs
 
+      - name: Render stats card
+        env:
+          OUTPUT_PATH: assets/github-stats-card-amber.svg
+        run: node scripts/build-stats-card.mjs
+
       - name: Commit if changed
         run: |
-          git add site/data/contributions.json assets/contribution-snake-amber.svg
+          git add site/data/contributions.json assets/contribution-snake-amber.svg assets/github-stats-card-amber.svg
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
