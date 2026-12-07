@@ -74,6 +74,17 @@ ${tiles.map((tile, i) => `  <g class="gs-in gs-in-${i + 1}">
 `;
 }
 
+// If the GitHub API fails, fall back to the repos/stars already on the
+// committed card so commits still track the fresh snapshot.
+function previousCard() {
+  try {
+    const s = fs.readFileSync(OUT, "utf8");
+    const nums = [...s.matchAll(/<text class="gs-serif"[^>]*font-size="72"[^>]*>(\d+)<\/text>/g)].map((m) => Number(m[1]));
+    if (nums.length === 3) return { commits: nums[0], repos: nums[1], stars: nums[2] };
+  } catch { /* no card yet */ }
+  return null;
+}
+
 async function main() {
   let commits = 0;
   try {
@@ -82,19 +93,26 @@ async function main() {
     console.warn("No contributions snapshot yet; card will show 0 commits for now.");
   }
 
-  let user, repoList;
+  let repos, stars;
   try {
-    [user, repoList] = await Promise.all([
+    const [user, repoList] = await Promise.all([
       api(`https://api.github.com/users/${LOGIN}`),
       api(`https://api.github.com/users/${LOGIN}/repos?per_page=100&type=owner`),
     ]);
+    repos = user.public_repos;
+    stars = repoList.reduce((sum, r) => sum + r.stargazers_count, 0);
   } catch (err) {
-    console.warn(`Could not refresh stats card (${err.message}); keeping existing card.`);
-    return;
+    const prev = previousCard();
+    if (!prev) {
+      console.warn(`Could not refresh stats card (${err.message}); no previous card to fall back on.`);
+      return;
+    }
+    repos = prev.repos;
+    stars = prev.stars;
+    console.warn(`GitHub API failed (${err.message}); commits refreshed, repos/stars carried over from last card.`);
   }
 
-  const stars = repoList.reduce((sum, r) => sum + r.stargazers_count, 0);
-  const out = svg({ commits, repos: user.public_repos, stars });
+  const out = svg({ commits, repos, stars });
   // self-check: the card must always render exactly three stat tiles
   if (out.match(/font-size="72"/g)?.length !== 3) throw new Error("self-check: expected 3 stat tiles");
 
