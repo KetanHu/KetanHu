@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="GitHub at a glance">
-  <title>GitHub at a glance — 43 commits last year, 5 public repositories, 0 stars</title>
+  <title>GitHub at a glance — 50 commits last year, 5 public repositories, 0 stars</title>
   <defs>
     <linearGradient id="gs-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17120E"/><stop offset="1" stop-color="#100C09"/></linearGradient>
     <radialGradient id="gs-glow" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#A96024" stop-opacity=".35"/><stop offset="1" stop-color="#302317" stop-opacity="0"/></radialGradient>
@@ -24,7 +24,7 @@
     <line x1="80" y1="104" x2="1120" y2="104" stroke="#C8792C" stroke-opacity=".25"/>
   </g>
   <g class="gs-in gs-in-1">
-    <text class="gs-serif" x="200" y="210" text-anchor="middle" font-size="72" font-weight="bold" fill="#FFF2D6">43</text>
+    <text class="gs-serif" x="200" y="210" text-anchor="middle" font-size="72" font-weight="bold" fill="#FFF2D6">50</text>
     <text class="gs-sans" x="200" y="252" text-anchor="middle" font-size="17" letter-spacing="4" fill="#8C7255">COMMITS · LAST YEAR</text>
   </g>
   <g class="gs-in gs-in-2">
