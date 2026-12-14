@@ -119,7 +119,7 @@ async function main() {
   const file = path.resolve(OUT);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, out, "utf8");
-  console.log(`Wrote stats card: ${commits} commits, ${user.public_repos} repos, ${stars} stars → ${OUT}`);
+  console.log(`Wrote stats card: ${commits} commits, ${repos} repos, ${stars} stars → ${OUT}`);
 }
 
 main();
